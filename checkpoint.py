@@ -178,6 +178,44 @@ def collect_files(extra):
             out.append((arc, Path(path)))
     return sorted(out)
 
+# Storage actuator rung 2 (defer) adoption, 2026-12-02
+# (STORAGE-ACTUATOR-ENABLEMENT-2026-12-01). Before the large ZIP
+# write, consult the actuator's throttle state — the same contract
+# the scratch producer demonstrated (STORAGE-ACTUATOR-2026-12-01
+# section 3): throttle file present with "active" true means the
+# estate is inside the HEADROOM-V2 floor and non-essential large
+# writes defer. What defers: ONLY the checkpoint ZIP packaging
+# (collect + zip + integrity test). What does not: metrics, live
+# probes, the dashboard, the history snapshot, and the Proof Ledger
+# record are produced every cycle, and the deferral itself is
+# recorded in the dashboard, the snapshot, and the ledger record.
+# Packaging is a stateless full snapshot of live files, so the
+# first un-throttled cycle emits its normal single ZIP — no backlog
+# exists to replay (at most one catch-up package, by construction).
+# Throttle path: STORAGE_ACTUATOR_THROTTLE_FILE env override, else
+# the production policy's throttle_file (bin/storage-actuator-
+# policy.json -> ~/workspace/storage-audits/actuator-throttle.json).
+THROTTLE_FILE = Path(os.environ.get(
+    "STORAGE_ACTUATOR_THROTTLE_FILE",
+    WS / "storage-audits" / "actuator-throttle.json"))
+
+def throttle_state():
+    """(active, detail). Absent file = inactive (the actuator only
+    publishes the file in full mode). An unreadable or malformed
+    file is treated as inactive and the anomaly is surfaced in the
+    returned detail: a broken throttle must not silently stop
+    checkpoints, and the anomaly stays visible in the dashboard
+    and the ledger record."""
+    if not THROTTLE_FILE.exists():
+        return False, {"throttle_file": str(THROTTLE_FILE), "present": False}
+    try:
+        d = json.loads(THROTTLE_FILE.read_text())
+    except Exception as e:
+        return False, {"throttle_file": str(THROTTLE_FILE), "present": True,
+                       "parse_error": f"{type(e).__name__}: {e}"}
+    return bool(d.get("active")), {"throttle_file": str(THROTTLE_FILE),
+                                   "present": True, "state": d}
+
 def main():
     ts = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     metrics = json.loads((TEL / "metrics.json").read_text())
@@ -263,27 +301,33 @@ def main():
     lines.append("")
     dashboard = "\n".join(lines)
 
-    # package
+    # package (ZIP packaging only is deferrable — see throttle_state)
     CKPT.mkdir(parents=True, exist_ok=True)
     HIST.mkdir(parents=True, exist_ok=True)
     dash_path = TEL / f"dashboard-{ts}.md"
     dash_path.write_text(dashboard)
     zip_path = CKPT / f"estate-checkpoint-{ts}.zip"
-    files = collect_files([("DASHBOARD.md", dash_path)])
-    manifest = []
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-        for arc, path in files:
-            data = path.read_bytes()
-            manifest.append((arc, len(data), hashlib.sha256(data).hexdigest()))
-            z.writestr(arc, data)
-        mtxt = "\n".join(f"{h}  {n}  {a}" for a, n, h in manifest)
-        z.writestr("SHA256SUMS", mtxt)
-    with zipfile.ZipFile(zip_path) as z:
-        bad = z.testzip()
-        nfiles = len(z.namelist())
-    integrity = "VERIFIED (testzip clean)" if bad is None else f"FAILED at {bad}"
-    zbytes = zip_path.stat().st_size
-    zsha = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+    throttled, throttle_detail = throttle_state()
+    tstate = throttle_detail.get("state", {})
+    if throttled:
+        nfiles, zbytes, zsha = 0, 0, None
+        integrity = "NOT PRODUCED (ZIP packaging deferred — storage actuator rung 2)"
+    else:
+        files = collect_files([("DASHBOARD.md", dash_path)])
+        manifest = []
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+            for arc, path in files:
+                data = path.read_bytes()
+                manifest.append((arc, len(data), hashlib.sha256(data).hexdigest()))
+                z.writestr(arc, data)
+            mtxt = "\n".join(f"{h}  {n}  {a}" for a, n, h in manifest)
+            z.writestr("SHA256SUMS", mtxt)
+        with zipfile.ZipFile(zip_path) as z:
+            bad = z.testzip()
+            nfiles = len(z.namelist())
+        integrity = "VERIFIED (testzip clean)" if bad is None else f"FAILED at {bad}"
+        zbytes = zip_path.stat().st_size
+        zsha = hashlib.sha256(zip_path.read_bytes()).hexdigest()
 
     # Proof Ledger record attempt (library append; failure surfaced)
     ledger_status = "NOT ATTEMPTED"
@@ -294,8 +338,16 @@ def main():
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
         rec = {"type": "estate_checkpoint", "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-               "actor": "telemetry/checkpoint.py", "zip": zip_path.name, "zip_sha256": zsha,
+               "actor": "telemetry/checkpoint.py",
+               "zip": zip_path.name if not throttled else None, "zip_sha256": zsha,
                "files": nfiles, "integrity": integrity}
+        if throttled:
+            rec["zip_deferred"] = {"rung": 2, "band": tstate.get("band"),
+                                   "free_bytes": tstate.get("free_bytes"),
+                                   "since": tstate.get("since"),
+                                   "throttle_file": throttle_detail["throttle_file"]}
+        if throttle_detail.get("parse_error"):
+            rec["throttle_parse_error"] = throttle_detail["parse_error"]
         if hasattr(mod, "append_locked"):
             mod.append_locked(rec)
             ledger_status = "RECORDED via ledger.py append_locked"
@@ -304,25 +356,40 @@ def main():
     except Exception as e:
         ledger_status = f"FAILED: {type(e).__name__}: {e}"
 
-    tail = ["**BUILD DOWNLOAD**",
-            f"- Checkpoint: {ts} UTC",
-            f"- Archive: {zip_path.name}",
-            f"- Size: {zbytes} bytes",
-            f"- Files: {nfiles}",
-            f"- SHA-256: {zsha}",
-            f"- Archive integrity: {integrity}",
-            "- Restoration verification: NOT RUN for this archive (checksum is not restoration)",
-            f"- Proof Ledger checkpoint record: {ledger_status}"]
+    if throttled:
+        tail = ["**BUILD DOWNLOAD**",
+                f"- Checkpoint: {ts} UTC",
+                "- Archive: NOT PRODUCED — ZIP packaging DEFERRED by the storage actuator (rung 2, defer)",
+                f"- Throttle: band {tstate.get('band')}, free {tstate.get('free_bytes')} bytes at publish, active since {tstate.get('since')}",
+                "- Dashboard, metrics, history snapshot and Proof Ledger record: produced normally; only the ZIP defers",
+                "- Catch-up: none queued — packaging is a full snapshot of live files; the first un-throttled cycle emits its normal single ZIP",
+                f"- Proof Ledger checkpoint record: {ledger_status}"]
+    else:
+        tail = ["**BUILD DOWNLOAD**",
+                f"- Checkpoint: {ts} UTC",
+                f"- Archive: {zip_path.name}",
+                f"- Size: {zbytes} bytes",
+                f"- Files: {nfiles}",
+                f"- SHA-256: {zsha}",
+                f"- Archive integrity: {integrity}",
+                "- Restoration verification: NOT RUN for this archive (checksum is not restoration)",
+                f"- Proof Ledger checkpoint record: {ledger_status}"]
+        if throttle_detail.get("parse_error"):
+            tail.append(f"- Throttle anomaly: {throttle_detail['parse_error']} "
+                        "(treated as inactive; packaging proceeded)")
     dashboard = dashboard + "\n" + "\n".join(tail) + "\n"
     dash_path.write_text(dashboard)
 
     snap = {"ts": ts, "sections": metrics["sections"], "probes": probes,
             "regressions": (regression_result[0]
                             if regression_result is not None else None),
-            "zip": {"name": zip_path.name, "bytes": zbytes, "sha256": zsha, "files": nfiles}}
+            "zip": ({"name": zip_path.name, "bytes": zbytes, "sha256": zsha, "files": nfiles}
+                    if not throttled else
+                    {"deferred": True, "rung": 2, "band": tstate.get("band"),
+                     "free_bytes": tstate.get("free_bytes")})}
     (HIST / f"{ts}.json").write_text(json.dumps(snap, indent=1))
     print(dashboard)
-    print(f"ZIPPATH={zip_path}")
+    print(f"ZIPPATH={zip_path if not throttled else 'DEFERRED'}")
 
 if __name__ == "__main__":
     main()

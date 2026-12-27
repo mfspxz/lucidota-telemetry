@@ -31,18 +31,75 @@
     },
     {
      "label": "Closure matrix currency",
-     "num": 287,
-     "den": 295
+     "num": 296,
+     "den": 296,
+     "note": "759 rows regenerated 2026-12-01 (capability 296 incl. Lane F promotion; assurance 225; harvest 26; adversarial 20; painclass 192); receipts index 58 rows / 69 entries; Lane M worklist 701 \u2014 sun-eater/CLOSURE-MATRIX-REGENERATION-2026-12-01.md"
     },
     {
      "label": "Instrumentation coverage (source classes)",
-     "num": 2,
-     "den": 9
+     "num": 7,
+     "den": 9,
+     "note": "7 of 9 source classes emit through the P1 schema/emitter; residue: lane/subagent dispatch (no estate emission point), hooks/eventd (build ferry-gated); census trace 23/27 activities \u2014 abolish-bureaucracy/instrumentation/LANE-B-RECORD.md"
     },
     {
      "label": "Acceptance tests A-L run",
-     "num": 0,
-     "den": 12
+     "num": 12,
+     "den": 12,
+     "note": "PASS 12 (A, B, C, D, E, F, G, H, I, J, K, L) / FAIL 0 / UNKNOWN 0; every PASS scoped on its face (B closure-engine, C selector, G scoped, K scratch-replica, L BUG-record-form); verdicts provisional pending A14 concordance \u2014 abolish-bureaucracy/ACCEPTANCE-A-L-RESULTS.md, test L re-verdict addendum 2026-12-02 (ledger seq 23359)"
+    },
+    {
+     "label": "Verification-closure engine (test B prerequisite)",
+     "num": 1,
+     "den": 1,
+     "note": "Lane C re-verdict PASS (closure-engine scope) 2026-12-02 \u2014 current store 143 CLOSED / 382 OPEN / 234 DISPOSITIONED, 1 open contradiction item (f4db3c6d citation flag); Lane C own plants 2/2 exact (closures 1 and 395; execution confined to closure items); no eventd trigger wired for closure passes \u2014 ACCEPTANCE-A-L-RESULTS.md re-verdicts addendum"
+    },
+    {
+     "label": "Adaptive assurance selector (test C prerequisite)",
+     "num": 1,
+     "den": 1,
+     "note": "Lane C re-verdict PASS (selector scope) 2026-12-02 \u2014 own downgrade attempts 4/4 refused with plan-hash invariance; selector advisory (not wired into capreg_gate.py); policy-estate-v1 ratification outstanding \u2014 ACCEPTANCE-A-L-RESULTS.md re-verdicts addendum"
+    },
+    {
+     "label": "Controlled supervisory-shutdown test (test K prerequisite)",
+     "num": 1,
+     "den": 1,
+     "note": "Lane C re-verdict PASS (scratch-replica scope) 2026-12-02 \u2014 in-window +23/+24/+23 chained records during 120 s silence (builder's '+26 on every ledger' corrected by measurement); graceful stop and boundary-continuous restart re-verified from preserved artifacts \u2014 ACCEPTANCE-A-L-RESULTS.md re-verdicts addendum"
+    },
+    {
+     "label": "Adaptive resource governor + storage actuator (test G prerequisite)",
+     "num": 1,
+     "den": 1,
+     "note": "Lane C re-verdict PASS (scoped) 2026-12-02: execution PROVEN (gradient re-executed exactly), memory PROVEN at sense-classify-alert (actuation platform-blocked), storage PROVEN at mechanism scope (4-rung ladder, policy-as-data, preservation enforced in code; Lane C scratch run 17 assertions, 16 exact + 1 own-checker defect). Production: alert rung live on the 60 s governor cycle (first firing ledger seq 23349); rung-2 defer ENABLED 2026-12-02 for telemetry/checkpoint.py ZIP packaging only (first engagement ledger seq 23353, enablement seq 23354); rungs 3-4 inert (enabled_rungs [1,2], class lists empty) \u2014 STORAGE-ACTUATOR-2026-12-01.md + STORAGE-ACTUATOR-ENABLEMENT-2026-12-01.md"
+    },
+    {
+     "label": "NVIDIA budget policy (cap UNKNOWN ruling)",
+     "num": 1,
+     "den": 1,
+     "note": "Operator ruling implemented 2026-12-01 (ledger seq 23340): provider_budget_estimate null in nvidia-usage/budget.json, status UNKNOWN_CAP_OPERATOR_RULING_2026-12-01; eligible work sent when ready, provider 402/429 responses are the only capacity signal; band ceilings + reserve-band gating dormant while cap UNKNOWN; governor suite 19/19 twice and live probes pass \u2014 abolish-bureaucracy/hygiene/NVIDIA-BUDGET-POLICY-2026-12-01.md"
+    },
+    {
+     "label": "Unified defect intake (test L prerequisite)",
+     "num": 10,
+     "den": 10,
+     "note": "defect_intake.py live: census 920 trees, 51 hits -> 10 estate defects in one index (verified 2 / fixed 4 / open 2 / residue 2); Lane C re-verdict PASS (scoped) 2026-12-02, ledger seq 23359; committed index reproduced byte-identically by independent re-derivation; residue: 5 pre-system inline-fixed defects unrecorded, Pain Graph intake absent \u2014 TEST-L-INTAKE-2026-12-01.md + ACCEPTANCE-A-L-RESULTS.md test L addendum"
+    },
+    {
+     "label": "Lane N bug fixes (BUG-N1, BUG-N2)",
+     "num": 2,
+     "den": 2,
+     "note": "Both FIXED-PENDING-INDEPENDENT-VERIFICATION: BUG-N1 governance-loop pack_digest binding (probe family 13/13 HELD on re-run \u2014 starve/LANE-F-BUG-N1-FIX.md); BUG-N2 governor suite adjudicated TEST-CORRECTED (suite non-hermetic, governor exonerated; test-side pin via budget.py's documented seam, no expectation edited; suite 19/19 twice \u2014 hygiene/BUG-N2-ADJUDICATION.md)"
+    },
+    {
+     "label": "Acceptance test I (operator absence)",
+     "num": 4,
+     "den": 4,
+     "note": "4/4 arms demonstrated unattended; telemetry arm PROVEN 2026-12-02 (timer-fired systemd checkpoint 20261202T010520Z, Proof Ledger seq 23303; presenter transport-only under no-discretion mandate)"
+    },
+    {
+     "label": "Workload pairs demonstrating governance-cost reduction",
+     "num": 2,
+     "den": 3,
+     "note": "2 measured (reconciliation: 0.395 s / 0 tokens vs 125.051 s / 65,294 tokens, exact both arms; census L-EVENT pilot: 0.14-0.70 s vs 697-710 s, totals identical) - 1 historical pair contradicting (polling sweep, superseded detector, stays on record)"
     }
    ]
   },
@@ -78,28 +135,33 @@
     },
     {
      "label": "S3 generative model acquisition",
-     "num": 0,
-     "den": 1
+     "num": 1,
+     "den": 1,
+     "note": "Qwen3-0.6B-Q8_0.gguf acquired 2026-12-01 from official HF repo; local sha256 == publisher digest; load-tested in estate llama-server \u2014 starve/LANE-E-RECORD.md \u00a73"
     },
     {
      "label": "S3 provider verification (approx den)",
-     "num": 3,
-     "den": 20
+     "num": 5,
+     "den": 20,
+     "note": "invocation-verified working 5/20: Groq, Cerebras, NVIDIA NIM, Mistral, OpenRouter (post-fix); platform-connectors bundle attested-not-invoked, not counted \u2014 starve/LANE-E-RECORD.md"
     },
     {
      "label": "S8 governance loop full RUN",
-     "num": 4,
-     "den": 7
+     "num": 7,
+     "den": 7,
+     "note": "Full unattended production RUN 2026-12-02: 12/12 stages verified, production ACTIVATED, promotion appended (registry 296 records); ceiling INTEGRATION-VERIFIED (no production caller) \u2014 starve/LANE-F-FULL-RUN.md"
     },
     {
      "label": "Specialist model training",
-     "num": 0,
-     "den": 1
+     "num": 1,
+     "den": 1,
+     "note": "PREDICATE PASS (Lane G training target): sealed eval 178 records (seal ledger seq 23280) \u2014 root_cause accuracy 0.7416 >= 0.7002 pre-registered threshold (train-majority baseline 0.5502), symptom 0.7865 >= 0.4609 (baseline 0.3109); sensitivity excl. 1 cross-split leaked record 0.7401/0.7853, verdict unchanged; local embeddings + logistic-regression heads (generative fine-tune blocked on RAM; NIM has no training surface); labels are the store's LLM-produced taxonomy, so agreement is conformity to it; not wired anywhere \u2014 starve/LANE-G-TRAINING.md"
     },
     {
      "label": "S4 router benchmarking",
-     "num": 0,
-     "den": 1
+     "num": 1,
+     "den": 1,
+     "note": "CLOSED: corpus frozen and hash-sealed before runs; D* Lite exact 200/200 (stretch 1.0000, 375 replans); turtle-ant repair 450/450; self-sealed = tamper-evidence, \u00a75.4/A14 gate outstanding \u2014 starve/LANE-G-S4-RECORD.md"
     }
    ]
   },
@@ -172,14 +234,15 @@
     },
     {
      "label": "Proven mappings",
-     "num": 36,
+     "num": 63,
      "den": 95,
-     "note": "Post-ratification re-grade 2026-12-01: PROVEN 36 / UNKNOWN 53 / DISPROVEN 6 over 95 crosswalk rows; 16 onto-008-bound rows rose on ratification"
+     "note": "Lane J step 2 (2026-12-01): PROVEN 63 / UNKNOWN 24 / DISPROVEN 8 over 95 decided rows; overlay babel/crosswalk-step2-2026-12-01.jsonl; crosswalk.jsonl untouched"
     },
     {
      "label": "Ontology binding compliance",
-     "num": 0,
-     "den": 295
+     "num": 4,
+     "den": 6,
+     "note": "Checked 296/296 registry records (Lane K): 6 carry a checkable binding surface \u2014 4 conform, 2 fail (F1 draft-lock pin seq 173; F2 PALANTOUR term set seq 33); 290 no-surface (registry schema has no ontology field); gate live on canonical append path (step 2, ledger seq 23312)"
     },
     {
      "label": "Production activation",
@@ -216,7 +279,13 @@
      "label": "CLI compilation",
      "num": 1,
      "den": 1,
-     "note": "PROVEN (live cargo build --offline each checkpoint; restored 210-crate registry verified 2026-12-01)"
+     "note": "Live-probed by checkpoint.py each checkpoint (stored note superseded at render by the probe). Cargo registry NOT restored \u2014 see 'Cargo registry restoration' line"
+    },
+    {
+     "label": "Cargo registry restoration",
+     "num": 3,
+     "den": 205,
+     "note": "3 of 205 needed crates restored lock-verified 2026-12-02 (errno 0.3.15, argon2 0.5.3, zeroize_derive 1.5.0 \u2014 sha256 identical to Cargo.lock checksums before install, USTC mirror route); baseline re-run executable but still outstanding (sun-eater integration owner's run); remaining 202 gate rill-ml, the eventd source build and Lane N's 86 ferry-blocked security surfaces \u2014 registry-restoration/RESTORATION-RECEIPT.md"
     },
     {
      "label": "Native invocation path lucid<->luci2ota",
@@ -237,40 +306,66 @@
      "label": "Phases landed/verified",
      "num": 10,
      "den": 10,
-     "note": "P9 landed 2026-12-01: DR-3 decided Option A (per-operator write roots); K13 UNKNOWN -> TEST-VERIFIED; assurance register UNKNOWN 159/225, TEST-VERIFIED 37/225"
+     "note": "P9 landed 2026-12-01: DR-3 decided Option A (per-operator write roots); K13 UNKNOWN -> TEST-VERIFIED; assurance register after Lane L grade campaign: UNKNOWN 155/225, TEST-VERIFIED 41/225 (was 159/37 at P9 landing)"
     },
     {
      "label": "Assurance-capability link coverage",
-     "num": 170,
+     "num": 199,
      "den": 225,
-     "note": "75.6% per closure matrix"
+     "note": "199/225 linked; 225/225 dispositioned (26 named no-capability-exists) \u2014 Lane L Part 1, 2026-12-01 (sun-eater/LANE-L-GRADE-CAMPAIGN-2026-12-01.md)"
     },
     {
      "label": "Requirements verified-or-higher",
-     "num": 63,
+     "num": 67,
      "den": 225,
-     "note": "TEST-VERIFIED 37 + INTEGRATION-VERIFIED 25 + SECURITY-VERIFIED 1 per live assurance register; corrected 2026-12-01 (Lane L grade reconciliation) \u2014 was 32 (tranche-1 snapshot)"
+     "note": "TEST-VERIFIED 41 + INTEGRATION-VERIFIED 25 + SECURITY-VERIFIED 1 per live assurance register after Lane L grade campaign 2026-12-01 (4 moves on re-executed AUDIT-W3-FIXES evidence); supersedes 63 (pre-campaign count)"
     },
     {
      "label": "Requirements UNKNOWN",
-     "num": 159,
+     "num": 155,
      "den": 225,
-     "note": "Per live assurance register (225-row matrix); corrected 2026-12-01 (Lane L grade reconciliation) \u2014 was 193 (tranche-1 snapshot)"
+     "note": "Per live assurance register after Lane L grade campaign; all 155 named-residue (BUILD 97 / WIRE 28 / DESIGN 20 / UNSPEC 6 / RUN 3 / ACCEPT 1)"
     },
     {
      "label": "Registry TEST-verified-or-higher",
-     "num": 203,
-     "den": 295
+     "num": 204,
+     "den": 296,
+     "note": "Registry 296 records: TEST-VERIFIED 151 + INTEGRATION-VERIFIED 53 (closure matrix regeneration 2026-12-01, grade distribution identical to registry ladder)"
     },
     {
      "label": "Production-grade (above INTEGRATION) verification",
      "num": 0,
-     "den": 295
+     "den": 296
     },
     {
      "label": "Validated closure receipts",
      "num": 58,
-     "den": 750
+     "den": 759,
+     "note": "58 receipted rows, all VALIDATED by Lane M re-verification (69 index entries, anchors verbatim); closure matrix now 759 rows"
+    },
+    {
+     "label": "Closure receipt validation (Lane M)",
+     "num": 143,
+     "den": 759,
+     "note": "143 VALIDATED (103 by full re-execution, 39 FU-1 receipt-reverified \u2014 19 also re-executed \u2014 1 source re-check) - 140 CITED-UNVALIDATED - 241 NO-EVIDENCE - 234 NOT-APPLICABLE - 1 FAILED-REVERIFICATION (f4db3c6d citation names a nonexistent test) - 0 STALE \u2014 sun-eater/LANE-M-VALIDATION-2026-12-01.md"
+    },
+    {
+     "label": "Security campaign probes executed (Lane N)",
+     "num": 6,
+     "den": 122,
+     "note": "6 executed: suites HELD (organelle-host cluster, claim reconciler, typed commit, preservation gate); 1 FAILED probe = BUG-N1 (cross-pack lease activation; since FIXED-PENDING-INDEPENDENT-VERIFICATION, probe family 13/13 HELD on re-run) - 116 NOT-RUNNABLE (86 ferry-blocked) \u2014 sun-eater/LANE-N-CAMPAIGNS-2026-12-01.md"
+    },
+    {
+     "label": "Recipient-side fencing: destination rejects stale workers",
+     "num": 3,
+     "den": 7,
+     "note": "DESTINATION-REJECTS 3 (DurableEffectLog, injection seam, work leases/cancel) - SOURCE-ONLY 2 (publication fencing, PL chain) - NO-SURFACE 2 \u2014 Lane N \u00a71.5"
+    },
+    {
+     "label": "Pain Graph classification dispositioned (tranches 1-24 + recall)",
+     "num": 16224,
+     "den": 16224,
+     "note": "Programme CLOSED 2026-12-02: final standing PROPOSED 13,561 / UNMAPPED-CONFIRMED 2,662 / BATCH_FAILED outstanding 0 over the 16,224-record unmapped universe (16,223 output lines; the second store copy of duplicated source_id 62.31.01 shares its id's Tranche 18 disposition and has no line of its own); flags over 12,640 flagged proposals (Tranche 3 onward): CALIBRATED-B 6,553 / UNCALIBRATED-BOUNDARY 6,087 (921 Tranche 1-2 proposals predate the flag system); 936 successful Groq calls / 11,093,939 tokens as returned; proposals DISCOVERED-grade, none promoted; store and closure matrix byte-identical to pre-programme state \u2014 sun-eater/PAIN-CLASSIFICATION-TRANCHE24.md + PAIN-CLASSIFICATION-TRANCHE2-RECALL.md"
     }
    ]
   },
